@@ -9,6 +9,13 @@ const nextConfig = {
       },
     ],
   },
+  experimental: {
+    outputFileTracingIncludes: {
+      '/asset/**': ['./asset/**/*'],
+      '/api/**': ['./data/**/*'],
+      '/': ['./asset/**/*', './data/**/*'],
+    },
+  },
 };
 
 module.exports = nextConfig;
