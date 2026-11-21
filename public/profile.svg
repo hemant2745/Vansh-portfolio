@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#4f46e5" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="0.8"/>
+    </linearGradient>
+    <radialGradient id="rimLight" cx="60%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="tieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fed7aa"/>
+      <stop offset="100%" stop-color="#fba068"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <circle cx="250" cy="250" r="230" fill="url(#bgGlow)"/>
+  <circle cx="250" cy="250" r="230" fill="url(#rimLight)"/>
+  
+  <!-- Outer glowing cyber rings -->
+  <circle cx="250" cy="250" r="236" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="16 8" opacity="0.65"/>
+  <circle cx="250" cy="250" r="242" fill="none" stroke="#818cf8" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Male Professional Silhouette & Features -->
+  <g id="figure">
+    <!-- Suit Shoulders & Body -->
+    <path d="M90 470 C100 370 170 330 250 330 C330 330 400 370 410 470 Z" fill="url(#suitGrad)" stroke="#334155" stroke-width="2"/>
+    
+    <!-- White Dress Shirt Collar -->
+    <polygon points="250,330 215,360 230,420 270,420 285,360" fill="#ffffff"/>
+    
+    <!-- Professional Tie -->
+    <polygon points="245,360 255,360 260,430 250,450 240,430" fill="url(#tieGrad)"/>
+    
+    <!-- Neck -->
+    <rect x="225" y="270" width="50" height="70" rx="10" fill="url(#skinGrad)"/>
+    
+    <!-- Head / Face -->
+    <ellipse cx="250" cy="210" rx="68" ry="82" fill="url(#skinGrad)"/>
+    
+    <!-- Ears -->
+    <ellipse cx="178" cy="215" rx="10" ry="20" fill="#fba068"/>
+    <ellipse cx="322" cy="215" rx="10" ry="20" fill="#fba068"/>
+
+    <!-- Professional Modern Hairstyle -->
+    <path d="M178 190 C175 140 210 115 250 115 C295 115 328 140 322 190 C310 160 285 145 250 145 C210 145 190 165 178 190 Z" fill="#0f172a"/>
+    <path d="M182 170 C200 130 240 120 285 125 C310 128 320 145 320 170 C310 140 280 130 250 135 C220 140 195 155 182 170 Z" fill="#1e293b"/>
+
+    <!-- Eyes and Eyebrows -->
+    <path d="M210 185 Q225 180 236 186" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M264 186 Q275 180 290 185" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    
+    <!-- Eyes -->
+    <circle cx="224" cy="202" r="5" fill="#0f172a"/>
+    <circle cx="276" cy="202" r="5" fill="#0f172a"/>
+    <circle cx="226" cy="200" r="1.5" fill="#ffffff"/>
+    <circle cx="278" cy="200" r="1.5" fill="#ffffff"/>
+
+    <!-- Nose & Confident Smile -->
+    <path d="M250 205 V225 H256" stroke="#ea580c" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M232 245 Q250 260 268 245" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+    <!-- Smart Glasses / Professional Accents -->
+    <rect x="202" y="192" width="42" height="24" rx="6" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.9"/>
+    <rect x="256" y="192" width="42" height="24" rx="6" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.9"/>
+    <line x1="244" y1="202" x2="256" y2="202" stroke="#38bdf8" stroke-width="2.5"/>
+
+    <!-- College Vidya ID Badge / Lapel Pin -->
+    <g transform="translate(190, 420)">
+      <rect x="0" y="0" width="36" height="22" rx="4" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="18" y="15" font-family="'Inter', sans-serif" font-weight="900" font-size="9" fill="#ffffff" text-anchor="middle">CV</text>
+    </g>
+  </g>
+
+  <!-- Cybernetic Lighting Accents -->
+  <path d="M120 460 Q250 490 380 460" stroke="#38bdf8" stroke-width="2" fill="none" opacity="0.5"/>
+</svg>

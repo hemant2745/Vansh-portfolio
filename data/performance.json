@@ -1,0 +1,82 @@
+[
+  {
+    "id": "2026-04",
+    "month": "April",
+    "year": 2026,
+    "label": "April 2026",
+    "admissions": 12,
+    "targetAchievement": 108,
+    "targetAdmissions": 11,
+    "updatedAt": "2026-11-22T00:32:00.000Z"
+  },
+  {
+    "id": "2026-05",
+    "month": "May",
+    "year": 2026,
+    "label": "May 2026",
+    "admissions": 15,
+    "targetAchievement": 115,
+    "targetAdmissions": 13,
+    "updatedAt": "2026-11-22T00:32:00.000Z"
+  },
+  {
+    "id": "2026-06",
+    "month": "June",
+    "year": 2026,
+    "label": "June 2026",
+    "admissions": 18,
+    "targetAchievement": 120,
+    "targetAdmissions": 15,
+    "updatedAt": "2026-11-22T00:32:00.000Z"
+  },
+  {
+    "id": "2026-07",
+    "month": "July",
+    "year": 2026,
+    "label": "July 2026",
+    "admissions": 24,
+    "targetAchievement": 132,
+    "targetAdmissions": 18,
+    "updatedAt": "2026-11-22T00:32:00.000Z"
+  },
+  {
+    "id": "2026-08",
+    "month": "August",
+    "year": 2026,
+    "label": "August 2026",
+    "admissions": 14,
+    "targetAchievement": 106,
+    "targetAdmissions": 13,
+    "updatedAt": "2026-11-22T00:32:00.000Z"
+  },
+  {
+    "id": "2026-09",
+    "month": "September",
+    "year": 2026,
+    "label": "September 2026",
+    "admissions": 16,
+    "targetAchievement": 112,
+    "targetAdmissions": 14,
+    "updatedAt": "2026-11-22T00:32:00.000Z"
+  },
+  {
+    "id": "2026-10",
+    "month": "October",
+    "year": 2026,
+    "label": "October 2026",
+    "admissions": 20,
+    "targetAchievement": 122,
+    "targetAdmissions": 16,
+    "updatedAt": "2026-11-22T00:32:00.000Z"
+  },
+  {
+    "id": "2026-11",
+    "month": "November",
+    "year": 2026,
+    "label": "November 2026",
+    "admissions": 22,
+    "targetAchievement": 125,
+    "targetAdmissions": 18,
+    "updatedAt": "2026-11-22T00:32:00.000Z"
+  }
+]
