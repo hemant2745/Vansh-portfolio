@@ -4,13 +4,13 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Vansh Chauhan | Career Development Advisor & Performance Dashboard',
   description:
-    'Professional 3D Portfolio and Monthly Admission Performance Dashboard for Vansh Chauhan, Career Development Advisor at College Vidya specializing in Online and Distance Learning (OLODL).',
+    'Neumorphic Professional 3D Portfolio and Monthly Admission Performance Dashboard for Vansh Chauhan, Career Development Advisor at College Vidya specializing in Online and Distance Learning (OLODL).',
   keywords: [
     'Vansh Chauhan',
     'College Vidya',
     'Career Development Advisor',
     'Student Enrollment',
-    'OLODL Education',
+    'OLODL Education Specialist',
     'Admission Performance Dashboard',
     'University Relations',
     'Uttaranchal University',
@@ -35,8 +35,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className="bg-[#050814] text-slate-100 min-h-screen antialiased selection:bg-cyan-500/30 selection:text-white">
+    <html lang="en">
+      <body className="bg-[#eef2f7] text-slate-700 min-h-screen antialiased selection:bg-[#ff5858]/20 selection:text-[#ff5858]">
         {children}
       </body>
     </html>

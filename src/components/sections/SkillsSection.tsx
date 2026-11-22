@@ -16,17 +16,17 @@ export default function SkillsSection() {
       <div className="max-w-7xl mx-auto space-y-16">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-semibold text-cyan-300 uppercase tracking-widest">
-            <Zap className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full neu-btn text-xs font-bold text-slate-700 tracking-wider">
+            <Zap className="w-3.5 h-3.5 text-[#ff5745]" />
             <span>Core Competencies</span>
           </div>
-          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-slate-800 tracking-tight">
             Professional{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5745] via-[#ff7e5f] to-[#f6416c]">
               Skills &amp; Capabilities
             </span>
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
             A comprehensive matrix of student advisory expertise, relationship management, and analytical proficiency developed through rigorous academic and field experience.
           </p>
         </div>
@@ -38,41 +38,33 @@ export default function SkillsSection() {
             return (
               <div
                 key={idx}
-                className="rounded-3xl p-6 sm:p-8 backdrop-blur-xl bg-slate-900/70 border border-white/10 hover:border-cyan-500/30 transition-all duration-300 shadow-xl space-y-6 flex flex-col justify-between"
+                className="rounded-3xl p-6 sm:p-8 neu-card transition-all duration-300 space-y-6 flex flex-col justify-between"
               >
                 <div>
                   {/* Category Header */}
-                  <div className="flex items-center gap-3 border-b border-white/10 pb-4 mb-6">
-                    <div
-                      className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                        isStudent
-                          ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 shadow-[0_0_15px_rgba(6,182,212,0.3)]'
-                          : 'bg-purple-500/20 text-purple-400 border border-purple-500/40 shadow-[0_0_15px_rgba(168,85,247,0.3)]'
-                      }`}
-                    >
+                  <div className="flex items-center gap-4 border-b border-slate-300/40 pb-5 mb-6">
+                    <div className="w-14 h-14 rounded-2xl neu-dial flex items-center justify-center text-[#ff5745] flex-shrink-0">
                       {isStudent ? <Users className="w-6 h-6" /> : <BarChart3 className="w-6 h-6" />}
                     </div>
                     <div>
-                      <h3 className="font-display font-bold text-xl text-white">
+                      <h3 className="font-display font-bold text-xl text-slate-800">
                         {cat.title}
                       </h3>
-                      <p className="text-xs text-slate-400">{cat.description}</p>
+                      <p className="text-xs text-slate-500 font-medium">{cat.description}</p>
                     </div>
                   </div>
 
                   {/* Skills Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     {cat.skills.map((skill, sIdx) => (
                       <div
                         key={sIdx}
-                        className="p-3 rounded-xl bg-slate-950/60 border border-white/5 hover:border-cyan-500/30 transition-all flex items-center gap-2.5 group"
+                        className="p-3.5 rounded-2xl neu-btn flex items-center gap-2.5 group hover:translate-x-1 transition-all"
                       >
-                        <CheckCircle2
-                          className={`w-4 h-4 flex-shrink-0 ${
-                            isStudent ? 'text-cyan-400' : 'text-purple-400'
-                          } group-hover:scale-110 transition-transform`}
-                        />
-                        <span className="text-xs sm:text-sm font-medium text-slate-200 group-hover:text-white transition-colors">
+                        <div className="w-6 h-6 rounded-lg neu-inset flex items-center justify-center text-[#ff5745] flex-shrink-0">
+                          <CheckCircle2 className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
+                        </div>
+                        <span className="text-xs sm:text-sm font-semibold text-slate-700 group-hover:text-slate-900 transition-colors">
                           {skill}
                         </span>
                       </div>
@@ -81,12 +73,12 @@ export default function SkillsSection() {
                 </div>
 
                 {/* Footer Note */}
-                <div className="pt-4 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-400">
+                <div className="pt-4 border-t border-slate-300/40 flex items-center justify-between text-xs text-slate-500 font-medium">
                   <span className="flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#ff5745]" />
                     Verified Practitioner Skillset
                   </span>
-                  <span className="text-slate-500 font-mono">
+                  <span className="px-3 py-1 rounded-full neu-inset text-slate-600 font-bold text-[11px]">
                     {cat.skills.length} Capabilities
                   </span>
                 </div>

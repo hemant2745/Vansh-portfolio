@@ -46,62 +46,62 @@ export function getTierDisplayInfo(
       return {
         tier,
         label: 'Target Exceeded',
-        badgeClass: 'bg-purple-500/20 text-purple-300 border-purple-500/40 shadow-[0_0_15px_rgba(168,85,247,0.35)]',
-        progressColor: '#a855f7',
-        glowColor: 'rgba(168, 85, 247, 0.5)',
-        textColor: 'text-purple-400',
-        borderClass: 'border-purple-500/40 shadow-[0_0_20px_rgba(168,85,247,0.15)]',
+        badgeClass: 'bg-gradient-to-r from-[#ff5745] to-[#f6416c] text-white shadow-sm font-extrabold',
+        progressColor: '#ff5745',
+        glowColor: 'rgba(255, 87, 69, 0.4)',
+        textColor: 'text-[#ff5745]',
+        borderClass: 'border-l-4 border-l-[#ff5745]',
       };
     case 'target_achieved':
       return {
         tier,
         label: 'Target Achieved',
-        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 shadow-[0_0_15px_rgba(16,185,129,0.3)]',
+        badgeClass: 'bg-emerald-500 text-white font-extrabold shadow-sm',
         progressColor: '#10b981',
-        glowColor: 'rgba(16, 185, 129, 0.5)',
-        textColor: 'text-emerald-400',
-        borderClass: 'border-emerald-500/40 shadow-[0_0_20px_rgba(16,185,129,0.15)]',
+        glowColor: 'rgba(16, 185, 129, 0.4)',
+        textColor: 'text-emerald-600',
+        borderClass: 'border-l-4 border-l-emerald-500',
       };
     case 'near_target':
       return {
         tier,
         label: 'Near Target',
-        badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40 shadow-[0_0_15px_rgba(6,182,212,0.3)]',
-        progressColor: '#06b6d4',
-        glowColor: 'rgba(6, 182, 212, 0.4)',
-        textColor: 'text-cyan-400',
-        borderClass: 'border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.1)]',
+        badgeClass: 'bg-sky-500 text-white font-bold shadow-sm',
+        progressColor: '#0284c7',
+        glowColor: 'rgba(2, 132, 199, 0.3)',
+        textColor: 'text-sky-600',
+        borderClass: 'border-l-4 border-l-sky-500',
       };
     case 'progressing':
       return {
         tier,
         label: 'Progressing',
-        badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40 shadow-[0_0_15px_rgba(245,158,11,0.25)]',
+        badgeClass: 'bg-amber-500 text-white font-bold shadow-sm',
         progressColor: '#f59e0b',
-        glowColor: 'rgba(245, 158, 11, 0.4)',
-        textColor: 'text-amber-400',
-        borderClass: 'border-amber-500/30',
+        glowColor: 'rgba(245, 158, 11, 0.3)',
+        textColor: 'text-amber-600',
+        borderClass: 'border-l-4 border-l-amber-500',
       };
     case 'needs_improvement':
       return {
         tier,
         label: 'Needs Improvement',
-        badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40 shadow-[0_0_15px_rgba(244,63,94,0.25)]',
+        badgeClass: 'bg-rose-500 text-white font-bold shadow-sm',
         progressColor: '#f43f5e',
-        glowColor: 'rgba(244, 63, 94, 0.4)',
-        textColor: 'text-rose-400',
-        borderClass: 'border-rose-500/30',
+        glowColor: 'rgba(244, 63, 94, 0.3)',
+        textColor: 'text-rose-600',
+        borderClass: 'border-l-4 border-l-rose-500',
       };
     case 'unentered':
     default:
       return {
         tier: 'unentered',
         label: 'Pending Record',
-        badgeClass: 'bg-slate-800/60 text-slate-400 border-slate-700/50',
-        progressColor: '#475569',
-        glowColor: 'rgba(71, 85, 105, 0.2)',
+        badgeClass: 'neu-inset-sm text-slate-500 font-semibold',
+        progressColor: '#94a3b8',
+        glowColor: 'rgba(148, 163, 184, 0.2)',
         textColor: 'text-slate-400',
-        borderClass: 'border-white/10 hover:border-cyan-500/30',
+        borderClass: 'border-white',
       };
   }
 }

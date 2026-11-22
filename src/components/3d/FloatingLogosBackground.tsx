@@ -11,7 +11,7 @@ interface FloatingLogo {
   top: string;
   left: string;
   size: number;
-  depth: number; // 1 to 3
+  depth: number;
   duration: number;
   delay: number;
   rotation: number;
@@ -30,7 +30,7 @@ const LOGOS: FloatingLogo[] = [
     duration: 18,
     delay: 0,
     rotation: -4,
-    opacity: 0.35,
+    opacity: 0.85,
   },
   {
     id: 'lpu-1',
@@ -43,7 +43,7 @@ const LOGOS: FloatingLogo[] = [
     duration: 22,
     delay: 2,
     rotation: 5,
-    opacity: 0.35,
+    opacity: 0.85,
   },
   {
     id: 'manipal-1',
@@ -56,7 +56,7 @@ const LOGOS: FloatingLogo[] = [
     duration: 25,
     delay: 4,
     rotation: -3,
-    opacity: 0.35,
+    opacity: 0.85,
   },
   {
     id: 'amity-1',
@@ -69,7 +69,7 @@ const LOGOS: FloatingLogo[] = [
     duration: 20,
     delay: 1,
     rotation: 6,
-    opacity: 0.35,
+    opacity: 0.85,
   },
   {
     id: 'nmims-1',
@@ -82,7 +82,7 @@ const LOGOS: FloatingLogo[] = [
     duration: 24,
     delay: 3,
     rotation: -5,
-    opacity: 0.35,
+    opacity: 0.85,
   },
   {
     id: 'dpu-1',
@@ -95,7 +95,7 @@ const LOGOS: FloatingLogo[] = [
     duration: 21,
     delay: 5,
     rotation: 4,
-    opacity: 0.35,
+    opacity: 0.85,
   },
   {
     id: 'collegevidya-bg',
@@ -108,7 +108,7 @@ const LOGOS: FloatingLogo[] = [
     duration: 26,
     delay: 2,
     rotation: -2,
-    opacity: 0.32,
+    opacity: 0.85,
   },
 ];
 
@@ -136,17 +136,8 @@ export default function FloatingLogosBackground() {
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none"
       aria-hidden="true"
     >
-      {/* Dynamic ambient grid overlay */}
-      <div className="absolute inset-0 bg-cyber-grid bg-[size:60px_60px] opacity-[0.14] mix-blend-screen" />
-
-      {/* Radial glow spots */}
-      <div className="absolute top-[10%] left-[20%] w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-[45%] right-[15%] w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-[10%] left-[30%] w-[550px] h-[550px] bg-cyan-500/10 rounded-full blur-[150px] pointer-events-none" />
-
-      {/* Floating university logos at realistic varying depths */}
+      {/* Floating Neumorphic Pods */}
       {LOGOS.map((item) => {
-        // Parallax speed based on depth
         const parallaxFactor = item.depth * 0.04;
         const translateY = scrollY * parallaxFactor;
 
@@ -161,19 +152,20 @@ export default function FloatingLogosBackground() {
               opacity: item.opacity,
             }}
           >
+            {/* Neumorphic Extruded Plate */}
             <div
-              className="p-3 rounded-2xl backdrop-blur-[2px] bg-slate-900/40 border border-white/10 shadow-2xl transition-all duration-500 hover:opacity-90 overflow-hidden"
+              className="p-3 rounded-2xl bg-[#eef2f7] shadow-neu-flat border border-white transition-all duration-500 overflow-hidden"
               style={{
                 width: `${item.size}px`,
                 animation: `float ${item.duration}s ease-in-out ${item.delay}s infinite`,
               }}
             >
-              <div className="relative w-full h-[65px]">
+              <div className="relative w-full h-[60px] flex items-center justify-center">
                 <Image
                   src={item.src}
                   alt={item.name}
                   fill
-                  className="object-contain filter drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)]"
+                  className="object-contain filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.15)]"
                   priority={false}
                 />
               </div>

@@ -31,9 +31,7 @@ export default function AchievementsSection({ stats, months }: AchievementsSecti
           : 'Pending Real Monthly Input (Blank/--) ',
       desc: 'Dynamic figures linked directly to verified database records of student enrollments.',
       icon: Users,
-      color: 'from-cyan-500/20 to-blue-500/20',
-      border: 'border-cyan-500/40',
-      text: 'text-cyan-400',
+      isDark: false,
     },
     {
       title: 'Target Quota Achievement',
@@ -47,9 +45,7 @@ export default function AchievementsSection({ stats, months }: AchievementsSecti
           : 'Configured & Ready for Data',
       desc: 'Real-time calculation comparing admissions targets against actual enrollments.',
       icon: TrendingUp,
-      color: 'from-purple-500/20 to-indigo-500/20',
-      border: 'border-purple-500/40',
-      text: 'text-purple-400',
+      isDark: true, // High-contrast charcoal card like reference image
     },
     {
       title: 'Communication Efficiency Improvement',
@@ -57,9 +53,7 @@ export default function AchievementsSection({ stats, months }: AchievementsSecti
       sub: 'Verified Institutional Result',
       desc: 'Enhanced query response velocity and resolved stakeholder backlogs at Uttaranchal University.',
       icon: Trophy,
-      color: 'from-emerald-500/20 to-teal-500/20',
-      border: 'border-emerald-500/40',
-      text: 'text-emerald-400',
+      isDark: false,
     },
     {
       title: 'Student Enrollment Contributions',
@@ -67,9 +61,7 @@ export default function AchievementsSection({ stats, months }: AchievementsSecti
       sub: 'Higher Education Advisory',
       desc: 'Guiding candidates end-to-end across leading online degree programs and university selection.',
       icon: Compass,
-      color: 'from-sky-500/20 to-cyan-500/20',
-      border: 'border-sky-500/40',
-      text: 'text-sky-400',
+      isDark: false,
     },
     {
       title: 'CRM Experience & System Mastery',
@@ -77,9 +69,7 @@ export default function AchievementsSection({ stats, months }: AchievementsSecti
       sub: 'Lead Lifecycle Management',
       desc: 'Systematic pipeline tracking, record hygiene, student follow-ups, and data-backed analytics.',
       icon: Award,
-      color: 'from-amber-500/20 to-orange-500/20',
-      border: 'border-amber-500/40',
-      text: 'text-amber-400',
+      isDark: false,
     },
     {
       title: 'Student Counseling Experience',
@@ -87,9 +77,7 @@ export default function AchievementsSection({ stats, months }: AchievementsSecti
       sub: 'Empathetic Guidance',
       desc: 'Deep specialization in clarifying UGC-DEB accreditations and matching aspirants with suitable degrees.',
       icon: MessageSquare,
-      color: 'from-rose-500/20 to-pink-500/20',
-      border: 'border-rose-500/40',
-      text: 'text-rose-400',
+      isDark: false,
     },
   ];
 
@@ -98,17 +86,17 @@ export default function AchievementsSection({ stats, months }: AchievementsSecti
       <div className="max-w-7xl mx-auto space-y-16">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-semibold text-cyan-300 uppercase tracking-widest">
-            <Trophy className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full neu-btn text-xs font-bold text-slate-700 tracking-wider">
+            <Trophy className="w-3.5 h-3.5 text-[#ff5745]" />
             <span>Proven Impact</span>
           </div>
-          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-slate-800 tracking-tight">
             Professional Achievements &amp;{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5745] via-[#ff7e5f] to-[#f6416c]">
               Impact
             </span>
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
             Tangible milestones driven by disciplined counseling, institutional relationship management, and verified operational performance.
           </p>
         </div>
@@ -120,41 +108,77 @@ export default function AchievementsSection({ stats, months }: AchievementsSecti
             return (
               <div
                 key={idx}
-                className={`rounded-3xl p-6 sm:p-7 backdrop-blur-xl bg-slate-900/70 border ${c.border} shadow-xl hover:shadow-[0_15px_35px_rgba(0,0,0,0.5)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group`}
+                className={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300 group ${
+                  c.isDark ? 'neu-dark-card' : 'neu-card'
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div
-                      className={`w-12 h-12 rounded-xl bg-gradient-to-tr ${c.color} border ${c.border} flex items-center justify-center ${c.text} group-hover:scale-110 transition-transform`}
+                      className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110 ${
+                        c.isDark ? 'bg-white/10 text-[#ff7e5f]' : 'neu-dial text-[#ff5745]'
+                      }`}
                     >
-                      <Icon className="w-6 h-6" />
+                      <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 px-2 py-0.5 rounded bg-slate-950/80 border border-white/5">
+                    <span
+                      className={`text-[10px] font-mono uppercase tracking-wider px-3 py-1 rounded-full font-bold ${
+                        c.isDark ? 'bg-white/10 text-slate-300' : 'neu-inset text-slate-500'
+                      }`}
+                    >
                       Verified
                     </span>
                   </div>
 
-                  <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">
+                  <p
+                    className={`text-xs uppercase tracking-wider font-bold mb-1.5 ${
+                      c.isDark ? 'text-slate-400' : 'text-slate-500'
+                    }`}
+                  >
                     {c.title}
                   </p>
 
                   <div className="space-y-0.5 mb-3">
-                    <div className={`font-display font-black text-2xl sm:text-3xl ${c.text}`}>
+                    <div
+                      className={`font-display font-black text-2xl sm:text-3xl ${
+                        c.isDark
+                          ? 'text-transparent bg-clip-text bg-gradient-to-r from-[#ff5745] to-[#f6416c]'
+                          : 'text-slate-800'
+                      }`}
+                    >
                       {c.value}
                     </div>
-                    <div className="text-xs font-medium text-slate-300">
+                    <div
+                      className={`text-xs font-semibold ${
+                        c.isDark ? 'text-slate-300' : 'text-slate-600'
+                      }`}
+                    >
                       {c.sub}
                     </div>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  <p
+                    className={`text-xs sm:text-sm leading-relaxed ${
+                      c.isDark ? 'text-slate-400' : 'text-slate-600'
+                    }`}
+                  >
                     {c.desc}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-500">
+                <div
+                  className={`mt-5 pt-3 flex items-center justify-between text-[11px] font-medium border-t ${
+                    c.isDark
+                      ? 'border-white/10 text-slate-400'
+                      : 'border-slate-300/40 text-slate-500'
+                  }`}
+                >
                   <span>Professional Record</span>
-                  <Sparkles className="w-3 h-3 text-cyan-400 opacity-60" />
+                  <Sparkles
+                    className={`w-3.5 h-3.5 ${
+                      c.isDark ? 'text-[#ff7e5f]' : 'text-[#ff5745]'
+                    }`}
+                  />
                 </div>
               </div>
             );

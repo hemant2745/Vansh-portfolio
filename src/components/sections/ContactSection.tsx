@@ -70,17 +70,17 @@ export default function ContactSection() {
       <div className="max-w-7xl mx-auto space-y-16">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-semibold text-cyan-300 uppercase tracking-widest">
-            <Mail className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full neu-btn text-xs font-bold text-slate-700 tracking-wider">
+            <Mail className="w-3.5 h-3.5 text-[#ff5745]" />
             <span>Direct Outreach</span>
           </div>
-          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-slate-800 tracking-tight">
             Let&apos;s Connect &amp;{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5745] via-[#ff7e5f] to-[#f6416c]">
               Create Opportunities
             </span>
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
             Interested in higher education online degree counseling, student enrollment strategies, or university partnerships? Get in touch directly.
           </p>
         </div>
@@ -88,24 +88,24 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Column: Direct Contact Info & Quick Action Buttons */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl p-6 sm:p-8 backdrop-blur-xl bg-slate-900/70 border border-white/10 shadow-xl space-y-6">
-              <h3 className="font-display font-bold text-xl text-white">
+            <div className="rounded-3xl p-6 sm:p-8 neu-card space-y-6">
+              <h3 className="font-display font-bold text-xl text-slate-800">
                 Contact Information
               </h3>
 
-              <div className="space-y-4 text-sm text-slate-300">
+              <div className="space-y-4 text-sm">
                 {/* Email */}
-                <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-950/60 border border-white/5">
-                  <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 flex-shrink-0">
+                <div className="flex items-center gap-3.5 p-3.5 rounded-2xl neu-inset">
+                  <div className="w-10 h-10 rounded-xl neu-btn flex items-center justify-center text-[#ff5745] flex-shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div className="truncate">
-                    <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                    <p className="text-[11px] uppercase tracking-wider text-slate-500 font-bold">
                       Email Address
                     </p>
                     <a
                       href={`mailto:${PROFILE_INFO.email}`}
-                      className="font-medium text-white hover:text-cyan-400 transition-colors truncate block"
+                      className="font-bold text-slate-800 hover:text-[#ff5745] transition-colors truncate block"
                     >
                       {PROFILE_INFO.email}
                     </a>
@@ -113,17 +113,17 @@ export default function ContactSection() {
                 </div>
 
                 {/* Phone */}
-                <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-950/60 border border-white/5">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                <div className="flex items-center gap-3.5 p-3.5 rounded-2xl neu-inset">
+                  <div className="w-10 h-10 rounded-xl neu-btn flex items-center justify-center text-emerald-600 flex-shrink-0">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                    <p className="text-[11px] uppercase tracking-wider text-slate-500 font-bold">
                       Direct Contact Number
                     </p>
                     <a
                       href={`tel:${PROFILE_INFO.phone}`}
-                      className="font-medium text-white hover:text-emerald-400 transition-colors"
+                      className="font-bold text-slate-800 hover:text-emerald-600 transition-colors"
                     >
                       {PROFILE_INFO.phoneFormatted}
                     </a>
@@ -131,32 +131,32 @@ export default function ContactSection() {
                 </div>
 
                 {/* Location */}
-                <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-950/60 border border-white/5">
-                  <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-400 flex-shrink-0">
+                <div className="flex items-center gap-3.5 p-3.5 rounded-2xl neu-inset">
+                  <div className="w-10 h-10 rounded-xl neu-btn flex items-center justify-center text-[#ff5745] flex-shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                    <p className="text-[11px] uppercase tracking-wider text-slate-500 font-bold">
                       Operating Location
                     </p>
-                    <p className="font-medium text-white">{PROFILE_INFO.location}</p>
+                    <p className="font-bold text-slate-800">{PROFILE_INFO.location}</p>
                   </div>
                 </div>
 
                 {/* LinkedIn */}
-                <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-950/60 border border-white/5">
-                  <div className="w-10 h-10 rounded-xl bg-[#0077B5]/20 border border-[#0077B5]/40 flex items-center justify-center text-[#0077B5] flex-shrink-0">
+                <div className="flex items-center gap-3.5 p-3.5 rounded-2xl neu-inset">
+                  <div className="w-10 h-10 rounded-xl neu-btn flex items-center justify-center text-[#0077B5] flex-shrink-0">
                     <Linkedin className="w-5 h-5" />
                   </div>
                   <div className="truncate">
-                    <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                    <p className="text-[11px] uppercase tracking-wider text-slate-500 font-bold">
                       LinkedIn Profile
                     </p>
                     <a
                       href={PROFILE_INFO.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-medium text-white hover:text-[#0077B5] transition-colors truncate block"
+                      className="font-bold text-slate-800 hover:text-[#0077B5] transition-colors truncate block"
                     >
                       {PROFILE_INFO.linkedinDisplay}
                     </a>
@@ -168,7 +168,7 @@ export default function ContactSection() {
               <div className="pt-2 flex flex-col gap-3">
                 <a
                   href={`mailto:${PROFILE_INFO.email}?subject=Student%20Admissions%20Inquiry`}
-                  className="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm tracking-wide text-center flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(6,182,212,0.35)] transition-all"
+                  className="w-full py-3.5 rounded-2xl neu-coral-btn text-white font-bold text-sm tracking-wide text-center flex items-center justify-center gap-2 shadow-neu-coral transition-all"
                 >
                   <Mail className="w-4 h-4" />
                   <span>Send Direct Email</span>
@@ -176,9 +176,9 @@ export default function ContactSection() {
 
                 <a
                   href={`tel:${PROFILE_INFO.phone}`}
-                  className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm text-center flex items-center justify-center gap-2 border border-white/10 transition-all"
+                  className="w-full py-3.5 rounded-2xl neu-btn text-slate-700 font-bold text-sm text-center flex items-center justify-center gap-2 hover:text-[#ff5745] transition-all"
                 >
-                  <Phone className="w-4 h-4 text-emerald-400" />
+                  <Phone className="w-4 h-4 text-emerald-600" />
                   <span>Call Me (+91 90128 58461)</span>
                 </a>
 
@@ -186,7 +186,7 @@ export default function ContactSection() {
                   href={PROFILE_INFO.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl bg-[#0077B5]/20 hover:bg-[#0077B5]/30 text-sky-200 font-semibold text-sm text-center flex items-center justify-center gap-2 border border-[#0077B5]/40 transition-all"
+                  className="w-full py-3.5 rounded-2xl neu-btn text-slate-700 font-bold text-sm text-center flex items-center justify-center gap-2 hover:text-[#0077B5] transition-all"
                 >
                   <Linkedin className="w-4 h-4 text-[#0077B5]" />
                   <span>Connect on LinkedIn</span>
@@ -197,12 +197,12 @@ export default function ContactSection() {
 
           {/* Right Column: Professional Interactive Contact Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl p-6 sm:p-10 backdrop-blur-xl bg-slate-900/70 border border-white/10 shadow-xl space-y-6">
-              <div className="border-b border-white/10 pb-4">
-                <h3 className="font-display font-bold text-2xl text-white">
+            <div className="rounded-3xl p-6 sm:p-10 neu-card space-y-6">
+              <div className="border-b border-slate-300/40 pb-4">
+                <h3 className="font-display font-bold text-2xl text-slate-800">
                   Send a Direct Message
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                <p className="text-xs sm:text-sm text-slate-500 mt-1">
                   Have a question regarding university programs or student admissions? Fill out the form below.
                 </p>
               </div>
@@ -210,16 +210,16 @@ export default function ContactSection() {
               {/* Status Message */}
               {result && (
                 <div
-                  className={`p-4 rounded-2xl border flex items-center gap-3 text-xs sm:text-sm ${
+                  className={`p-4 rounded-2xl flex items-center gap-3 text-xs sm:text-sm font-semibold ${
                     result.success
-                      ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300'
-                      : 'bg-rose-950/40 border-rose-500/40 text-rose-300'
+                      ? 'neu-inset text-emerald-700'
+                      : 'neu-inset text-rose-700'
                   }`}
                 >
                   {result.success ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
                   ) : (
-                    <AlertCircle className="w-5 h-5 text-rose-400 flex-shrink-0" />
+                    <AlertCircle className="w-5 h-5 text-rose-600 flex-shrink-0" />
                   )}
                   <span>{result.message}</span>
                 </div>
@@ -229,7 +229,7 @@ export default function ContactSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Name */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block">
+                    <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
                       Full Name *
                     </label>
                     <input
@@ -240,13 +240,13 @@ export default function ContactSection() {
                       onChange={(e) =>
                         setFormData((prev) => ({ ...prev, name: e.target.value }))
                       }
-                      className="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm transition-colors"
+                      className="w-full px-5 py-3.5 rounded-2xl neu-inset text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#ff5745]/30 text-sm transition-colors border-0"
                     />
                   </div>
 
                   {/* Email */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block">
+                    <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
                       Email Address *
                     </label>
                     <input
@@ -257,14 +257,14 @@ export default function ContactSection() {
                       onChange={(e) =>
                         setFormData((prev) => ({ ...prev, email: e.target.value }))
                       }
-                      className="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm transition-colors"
+                      className="w-full px-5 py-3.5 rounded-2xl neu-inset text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#ff5745]/30 text-sm transition-colors border-0"
                     />
                   </div>
                 </div>
 
                 {/* Subject */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block">
+                  <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
                     Subject / Program of Interest
                   </label>
                   <input
@@ -274,13 +274,13 @@ export default function ContactSection() {
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, subject: e.target.value }))
                     }
-                    className="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm transition-colors"
+                    className="w-full px-5 py-3.5 rounded-2xl neu-inset text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#ff5745]/30 text-sm transition-colors border-0"
                   />
                 </div>
 
                 {/* Message */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block">
+                  <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
                     Your Message *
                   </label>
                   <textarea
@@ -291,14 +291,14 @@ export default function ContactSection() {
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, message: e.target.value }))
                     }
-                    className="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm transition-colors resize-none"
+                    className="w-full px-5 py-3.5 rounded-2xl neu-inset text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#ff5745]/30 text-sm transition-colors resize-none border-0"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm tracking-wide shadow-[0_0_25px_rgba(6,182,212,0.4)] transition-all flex items-center justify-center gap-2"
+                  className="w-full py-4 rounded-2xl neu-coral-btn text-white font-bold text-sm tracking-wide shadow-neu-coral transition-all flex items-center justify-center gap-2"
                 >
                   <Send className="w-4 h-4" />
                   <span>{submitting ? 'Transmitting Message...' : 'Submit Message'}</span>

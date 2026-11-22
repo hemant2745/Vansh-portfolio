@@ -3,71 +3,124 @@
 @tailwind utilities;
 
 :root {
-  --background: #050814;
-  --foreground: #f8fafc;
+  --neu-bg: #eef2f7;
+  --neu-surface: #eef2f7;
+  --neu-dark: #181b24;
+  --neu-coral-start: #ff5e62;
+  --neu-coral-end: #ff9966;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  background-color: var(--neu-bg);
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--neu-bg);
+  color: #334155;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   overflow-x: hidden;
-  selection-background-color: #38bdf8;
-  selection-color: #050814;
 }
 
 ::selection {
-  background: rgba(56, 189, 248, 0.3);
-  color: #ffffff;
+  background: rgba(255, 94, 98, 0.25);
+  color: #1e293b;
 }
 
-/* Custom Cyber Glow Scrollbar */
+/* Custom Neumorphic Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050814;
+  background: #eef2f7;
+  box-shadow: inset 2px 2px 4px rgba(166, 180, 200, 0.4), inset -2px -2px 4px #ffffff;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 4px;
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid #eef2f7;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0284c7;
+  background: #ff7e5f;
 }
 
-/* Glassmorphism utility helpers */
-.glass-panel {
-  background: rgba(11, 15, 25, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
+/* Neumorphic Helper Classes */
+@layer components {
+  /* Raised Card / Element */
+  .neu-card {
+    background: #eef2f7;
+    box-shadow: 10px 10px 22px rgba(166, 180, 200, 0.55), -10px -10px 22px #ffffff;
+  }
 
-.glass-card-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
+  /* Raised Flat Pill / Button */
+  .neu-btn {
+    background: #eef2f7;
+    box-shadow: 6px 6px 14px rgba(166, 180, 200, 0.5), -6px -6px 14px #ffffff;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 
-.glass-card-hover:hover {
-  transform: translateY(-4px);
-  border-color: rgba(6, 182, 212, 0.4);
-  box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.7), 0 0 25px rgba(6, 182, 212, 0.15);
-}
+  .neu-btn:hover {
+    box-shadow: 8px 8px 18px rgba(166, 180, 200, 0.65), -8px -8px 18px #ffffff;
+    transform: translateY(-1px);
+  }
 
-/* Neon text glows */
-.glow-cyan {
-  text-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
-}
+  .neu-btn:active, .neu-btn-active {
+    box-shadow: inset 4px 4px 8px rgba(166, 180, 200, 0.6), inset -4px -4px 8px #ffffff;
+    transform: translateY(1px);
+  }
 
-.glow-purple {
-  text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+  /* Sunken Input / Groove / Trough */
+  .neu-inset {
+    background: #eef2f7;
+    box-shadow: inset 4px 4px 8px rgba(166, 180, 200, 0.55), inset -4px -4px 8px #ffffff;
+  }
+
+  .neu-inset-sm {
+    background: #eef2f7;
+    box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.45), inset -2px -2px 5px #ffffff;
+  }
+
+  /* Coral Gradient Accent Button (Matches uploaded photo buttons) */
+  .neu-coral-btn {
+    background: linear-gradient(135deg, #ff5745 0%, #f6416c 100%);
+    box-shadow: 0 8px 20px rgba(255, 87, 69, 0.35), 5px 5px 12px rgba(166, 180, 200, 0.4), -5px -5px 12px #ffffff;
+    color: #ffffff;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .neu-coral-btn:hover {
+    background: linear-gradient(135deg, #ff6b5a 0%, #ff527b 100%);
+    box-shadow: 0 10px 24px rgba(255, 87, 69, 0.45), 6px 6px 15px rgba(166, 180, 200, 0.45), -6px -6px 15px #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .neu-coral-btn:active {
+    box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.25), 0 3px 10px rgba(255, 87, 69, 0.3);
+    transform: translateY(1px);
+  }
+
+  /* Orange Sunset Gradient (Matches "Read More" button in reference image) */
+  .neu-orange-btn {
+    background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+    box-shadow: 0 8px 20px rgba(255, 126, 95, 0.3), 5px 5px 12px rgba(166, 180, 200, 0.4), -5px -5px 12px #ffffff;
+    color: #ffffff;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Dark Neumorphic Card (Matches the bottom dark card from reference image) */
+  .neu-dark-card {
+    background: #181b24;
+    box-shadow: 12px 12px 28px rgba(166, 180, 200, 0.5), -10px -10px 24px #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  /* Dial / Knob style (Matches the big circular dial from reference image) */
+  .neu-dial {
+    background: #eef2f7;
+    box-shadow: 14px 14px 28px rgba(166, 180, 200, 0.65), -14px -14px 28px #ffffff;
+    border: 3px solid #f1f4f8;
+  }
 }

@@ -29,75 +29,78 @@ export default function HeroSection({ stats }: HeroSectionProps) {
       id="home"
       className="relative min-h-screen flex items-center justify-center pt-28 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div className="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         {/* Left Column: Introductions, Quotes, Badges, CTAs */}
         <div className="lg:col-span-7 flex flex-col items-start text-left space-y-6">
-          {/* Top Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 backdrop-blur-md shadow-[0_0_20px_rgba(6,182,212,0.2)]">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500" />
+          {/* Top Pill Badge (Neumorphic Inset Trough with Coral Indicator) */}
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full neu-inset text-xs font-bold text-slate-700">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff5745] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#ff5745]" />
             </span>
-            <span className="text-xs font-semibold text-cyan-300 tracking-wider uppercase">
+            <span className="tracking-wider uppercase text-[11px] text-[#ff5745]">
               College Vidya Career Specialist
             </span>
           </div>
 
           {/* Main Name & Title */}
           <div className="space-y-3">
-            <h1 className="font-display text-4xl sm:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.08]">
-              VANSH <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-400">CHAUHAN</span>
+            <h1 className="font-display text-4xl sm:text-6xl xl:text-7xl font-extrabold text-slate-800 tracking-tight leading-[1.08]">
+              VANSH{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5745] via-[#ff7e5f] to-[#f6416c]">
+                CHAUHAN
+              </span>
             </h1>
-            <div className="flex flex-wrap items-center gap-2 text-base sm:text-xl font-medium text-slate-300">
-              <span className="text-cyan-400 font-semibold">{PROFILE_INFO.role}</span>
-              <span className="text-slate-500">at</span>
-              <span className="text-white font-semibold flex items-center gap-1.5 bg-blue-900/40 px-2.5 py-0.5 rounded-lg border border-blue-500/30">
-                <Compass className="w-4 h-4 text-cyan-400" />
+            <div className="flex flex-wrap items-center gap-2.5 text-base sm:text-xl font-semibold text-slate-700">
+              <span className="text-[#ff5745] font-bold">{PROFILE_INFO.role}</span>
+              <span className="text-slate-400">at</span>
+              <span className="text-slate-800 font-bold flex items-center gap-2 px-3 py-1 rounded-full neu-card">
+                <Compass className="w-4 h-4 text-[#ff5745]" />
                 {PROFILE_INFO.organization}
               </span>
             </div>
           </div>
 
-          {/* Hero Tagline & Supporting Quote */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900/80 to-slate-900/40 border-l-4 border-cyan-400 border-y border-r border-white/10 backdrop-blur-md shadow-xl">
-            <p className="text-lg sm:text-xl font-semibold text-white italic tracking-wide">
+          {/* Hero Tagline & Supporting Quote (Neumorphic Raised Card with Inset Coral Border) */}
+          <div className="p-5 sm:p-6 rounded-3xl neu-card border-l-4 border-[#ff5745] space-y-2.5">
+            <p className="text-lg sm:text-xl font-bold text-slate-800 italic tracking-wide">
               &ldquo;{PROFILE_INFO.tagline}&rdquo;
             </p>
-            <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-medium">
               {PROFILE_INFO.summary}
             </p>
           </div>
 
-          {/* Professional Badges */}
-          <div className="flex flex-wrap gap-2 pt-1">
+          {/* Professional Badges (Tactile Embossed Pills) */}
+          <div className="flex flex-wrap gap-2.5 pt-1">
             {PROFILE_INFO.badges.map((badge, idx) => (
               <span
                 key={idx}
-                className="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900/70 border border-white/10 text-slate-300 flex items-center gap-1.5 shadow-sm hover:border-cyan-500/40 hover:text-cyan-300 transition-colors"
+                className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 neu-btn flex items-center gap-1.5 border border-white"
               >
-                <Sparkles className="w-3 h-3 text-cyan-400" />
+                <Sparkles className="w-3 h-3 text-[#ff5745]" />
                 {badge}
               </span>
             ))}
           </div>
 
-          {/* CTA Action Buttons */}
+          {/* CTA Action Buttons (Matching Button Styles from Uploaded Reference) */}
           <div className="pt-2 flex flex-wrap gap-3 sm:gap-4 w-full sm:w-auto">
-            {/* 1. Explore My Journey */}
+            {/* 1. Explore My Journey (Vibrant Coral Gradient) */}
             <a
               href="#about"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 shadow-[0_0_25px_rgba(6,182,212,0.35)] hover:shadow-[0_0_35px_rgba(6,182,212,0.5)] transition-all duration-300 transform hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-sm neu-coral-btn"
             >
               <span>Explore My Journey</span>
               <ArrowRight className="w-4 h-4" />
             </a>
 
-            {/* 2. View Performance */}
+            {/* 2. View Performance (Tactile Raised White Button) */}
             <a
               href="#performance"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-slate-900/80 hover:bg-slate-800 text-white border border-cyan-500/40 hover:border-cyan-400 shadow-md transition-all duration-300 transform hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-bold text-sm text-slate-700 neu-btn border border-white"
             >
-              <BarChart3 className="w-4 h-4 text-cyan-400" />
+              <BarChart3 className="w-4 h-4 text-[#ff5745]" />
               <span>View Performance</span>
             </a>
 
@@ -107,9 +110,9 @@ export default function HeroSection({ stats }: HeroSectionProps) {
               download="Vansh_Chauhan_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-medium text-sm bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 hover:border-white/25 transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full font-semibold text-xs sm:text-sm text-slate-600 neu-btn border border-white"
             >
-              <Download className="w-4 h-4 text-purple-400" />
+              <Download className="w-4 h-4 text-slate-700" />
               <span>Download Resume</span>
             </a>
 
@@ -118,7 +121,7 @@ export default function HeroSection({ stats }: HeroSectionProps) {
               href={PROFILE_INFO.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-medium text-sm bg-[#0077B5]/20 hover:bg-[#0077B5]/30 text-sky-200 border border-[#0077B5]/40 hover:border-[#0077B5] transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full font-semibold text-xs sm:text-sm text-[#0077B5] neu-btn border border-white"
             >
               <Linkedin className="w-4 h-4 text-[#0077B5]" />
               <span>LinkedIn</span>
@@ -126,81 +129,80 @@ export default function HeroSection({ stats }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Right Column: 3D Profile Presentation & Floating Stats */}
+        {/* Right Column: Neumorphic Dial-Style Profile & Floating Chips */}
         <div className="lg:col-span-5 flex justify-center lg:justify-end relative">
           <div className="relative w-[300px] h-[300px] sm:w-[380px] sm:h-[380px] lg:w-[420px] lg:h-[420px]">
-            {/* Pulsing Cybernetic Aura Rings */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-500/20 via-purple-600/20 to-blue-500/20 blur-2xl animate-pulse" />
-            <div className="absolute -inset-3 rounded-full border border-cyan-500/30 animate-spin-slow opacity-60" />
-            <div className="absolute -inset-6 rounded-full border border-dashed border-purple-500/30 animate-[spin_35s_linear_infinite_reverse] opacity-40" />
+            {/* Outer Neumorphic Dial Rim (Inspired by the big circular dial in the image) */}
+            <div className="absolute inset-0 rounded-full neu-dial flex items-center justify-center p-4">
+              {/* Inset Trough Ring */}
+              <div className="w-full h-full rounded-full neu-inset p-3.5 flex items-center justify-center relative">
+                {/* Thin Coral Accent Line */}
+                <div className="absolute inset-2 rounded-full border-2 border-dashed border-[#ff5745]/30 animate-spin-slow pointer-events-none" />
 
-            {/* Glowing Circular Photo Container */}
-            <div className="relative w-full h-full rounded-full p-2.5 bg-gradient-to-b from-cyan-400/40 via-purple-500/20 to-transparent shadow-[0_0_50px_rgba(6,182,212,0.3)] backdrop-blur-sm">
-              <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-[#0f172a] to-[#050814] border-2 border-cyan-400/50 relative flex items-center justify-center group">
-                <Image
-                  src={photoError ? '/profile.svg' : ASSETS.profile.hero}
-                  alt={ASSETS.profile.alt}
-                  fill
-                  sizes="(max-width: 768px) 300px, 420px"
-                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  priority
-                  onError={() => setPhotoError(true)}
-                />
+                {/* Inner Raised Center Bezel holding Photograph */}
+                <div className="w-full h-full rounded-full overflow-hidden bg-[#eef2f7] shadow-neu-flat relative border-4 border-[#eef2f7] group">
+                  <Image
+                    src={photoError ? '/profile.svg' : ASSETS.profile.hero}
+                    alt={ASSETS.profile.alt}
+                    fill
+                    sizes="(max-width: 768px) 300px, 420px"
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    priority
+                    onError={() => setPhotoError(true)}
+                  />
 
-                {/* Subtle Inner Gradient Shade */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050814]/80 via-transparent to-transparent pointer-events-none" />
-
-                {/* Bottom Overlay Label */}
-                <div className="absolute bottom-5 inset-x-0 text-center pointer-events-none">
-                  <span className="inline-block px-3.5 py-1 rounded-full bg-slate-950/80 border border-cyan-400/40 text-[11px] font-semibold text-cyan-300 tracking-wider uppercase backdrop-blur-md">
-                    OLODL Specialist
-                  </span>
+                  {/* Bottom Neumorphic Pill Label */}
+                  <div className="absolute bottom-4 inset-x-0 text-center pointer-events-none">
+                    <span className="inline-block px-4 py-1.5 rounded-full bg-[#eef2f7] shadow-neu-flat text-[10px] font-extrabold text-[#ff5745] tracking-wider uppercase border border-white">
+                      OLODL Specialist
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Floating Achievement Card 1 (Top Left) */}
-            <div className="absolute -top-3 -left-4 sm:-left-8 p-3 rounded-2xl bg-[#0b0f19]/90 border border-cyan-500/30 backdrop-blur-xl shadow-[0_10px_25px_rgba(0,0,0,0.5)] animate-float flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300">
+            {/* Floating Neumorphic Chip 1 (Top Left) */}
+            <div className="absolute -top-3 -left-4 sm:-left-8 p-3 rounded-2xl bg-[#eef2f7] shadow-neu-flat animate-float flex items-center gap-3 border border-white">
+              <div className="w-10 h-10 rounded-full bg-[#eef2f7] shadow-neu-inset flex items-center justify-center text-[#ff5745]">
                 <TrendingUp className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">
+                <p className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">
                   Efficiency Boost
                 </p>
-                <p className="text-sm font-bold text-white font-display">
+                <p className="text-sm font-black text-slate-800 font-display">
                   +25% CRM Workflow
                 </p>
               </div>
             </div>
 
-            {/* Floating Achievement Card 2 (Bottom Right) */}
-            <div className="absolute -bottom-4 -right-2 sm:-right-6 p-3 rounded-2xl bg-[#0b0f19]/90 border border-purple-500/30 backdrop-blur-xl shadow-[0_10px_25px_rgba(0,0,0,0.5)] animate-float-delayed flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-300">
+            {/* Floating Neumorphic Chip 2 (Bottom Right) */}
+            <div className="absolute -bottom-4 -right-2 sm:-right-6 p-3 rounded-2xl bg-[#eef2f7] shadow-neu-flat animate-float-delayed flex items-center gap-3 border border-white">
+              <div className="w-10 h-10 rounded-full bg-[#eef2f7] shadow-neu-inset flex items-center justify-center text-[#ff5745]">
                 <GraduationCap className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">
+                <p className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">
                   Ecosystem
                 </p>
-                <p className="text-sm font-bold text-white font-display">
+                <p className="text-sm font-black text-slate-800 font-display">
                   6+ Top Universities
                 </p>
               </div>
             </div>
 
-            {/* Floating Achievement Card 3 (Bottom Left) */}
-            <div className="absolute bottom-12 -left-6 sm:-left-10 p-2.5 rounded-2xl bg-[#0b0f19]/90 border border-emerald-500/30 backdrop-blur-xl shadow-lg animate-float-slow hidden sm:flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-300">
+            {/* Floating Neumorphic Chip 3 (Bottom Left) */}
+            <div className="absolute bottom-12 -left-6 sm:-left-10 p-2.5 rounded-2xl bg-[#eef2f7] shadow-neu-flat animate-float-slow hidden sm:flex items-center gap-2.5 border border-white">
+              <div className="w-8 h-8 rounded-full bg-[#eef2f7] shadow-neu-inset flex items-center justify-center text-[#ff5745]">
                 <Award className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[10px] text-slate-400 font-semibold">
+                <p className="text-[10px] text-slate-500 font-bold">
                   Admissions Status
                 </p>
-                <p className="text-xs font-bold text-emerald-400">
+                <p className="text-xs font-black text-slate-800">
                   {stats?.totalAdmissions !== null && stats?.totalAdmissions !== undefined
-                    ? `${stats.totalAdmissions} Admissions Recorded`
+                    ? `${stats.totalAdmissions} Admissions`
                     : 'Track Live on Dashboard'}
                 </p>
               </div>

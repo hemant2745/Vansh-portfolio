@@ -181,26 +181,26 @@ export default function AdminEditModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-4xl rounded-3xl bg-[#0b0f19] border border-cyan-500/40 p-6 sm:p-8 shadow-[0_0_50px_rgba(6,182,212,0.25)] my-8 max-h-[90vh] flex flex-col justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md overflow-y-auto">
+      <div className="relative w-full max-w-4xl neu-card rounded-3xl p-6 sm:p-8 my-8 max-h-[90vh] flex flex-col justify-between border border-white/80">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+        <div className="flex items-center justify-between border-b border-slate-300/40 pb-4 mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400">
+            <div className="w-10 h-10 rounded-2xl neu-dial flex items-center justify-center text-[#ff5745]">
               <Lock className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-xl text-white flex items-center gap-2">
+              <h3 className="font-display font-bold text-xl text-slate-800 flex items-center gap-2">
                 Admin Performance Management
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500">
                 Securely update real monthly admissions and target achievement figures.
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+            className="w-9 h-9 rounded-xl neu-btn flex items-center justify-center text-slate-500 hover:text-slate-800 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -209,34 +209,34 @@ export default function AdminEditModal({
         {/* Content Section */}
         {!isAuthenticated ? (
           /* Authentication Screen */
-          <div className="py-12 px-4 max-w-md mx-auto text-center space-y-6">
-            <div className="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mx-auto shadow-[0_0_30px_rgba(6,182,212,0.3)]">
+          <div className="py-10 px-4 max-w-md mx-auto text-center space-y-6">
+            <div className="w-20 h-20 rounded-full neu-dial flex items-center justify-center text-[#ff5745] mx-auto">
               <KeyRound className="w-8 h-8" />
             </div>
 
             <div>
-              <h4 className="text-xl font-display font-bold text-white mb-2">
+              <h4 className="text-xl font-display font-bold text-slate-800 mb-2">
                 Enter Admin Passcode
               </h4>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500">
                 Performance figures are protected to prevent unauthorized visitor tampering.
               </p>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-4">
+            <form onSubmit={handleLogin} className="space-y-5">
               <div>
                 <input
                   type="password"
                   value={pin}
                   onChange={(e) => setPin(e.target.value)}
                   placeholder="Enter PIN (Default: vansh@2026)"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-center tracking-widest text-lg font-mono"
+                  className="w-full px-5 py-3.5 rounded-2xl neu-inset text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#ff5745]/30 text-center tracking-widest text-lg font-mono border-0"
                   autoFocus
                 />
               </div>
 
               {authError && (
-                <div className="flex items-center justify-center gap-2 text-rose-400 text-xs">
+                <div className="flex items-center justify-center gap-2 text-rose-500 text-xs font-semibold">
                   <AlertCircle className="w-4 h-4" />
                   <span>{authError}</span>
                 </div>
@@ -244,13 +244,13 @@ export default function AdminEditModal({
 
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm tracking-wide transition-all shadow-[0_0_20px_rgba(6,182,212,0.4)]"
+                className="w-full py-3.5 rounded-2xl neu-coral-btn text-white font-bold text-sm tracking-wide transition-all"
               >
                 Authenticate &amp; Unlock
               </button>
 
-              <p className="text-[11px] text-slate-500">
-                Preset demo admin PIN: <span className="font-mono text-cyan-400">vansh@2026</span>
+              <p className="text-xs text-slate-500">
+                Preset demo admin PIN: <span className="font-mono font-bold text-[#ff5745]">vansh@2026</span>
               </p>
             </form>
           </div>
@@ -260,35 +260,35 @@ export default function AdminEditModal({
             {/* Feedback Banner */}
             {statusMessage && (
               <div
-                className={`p-3.5 rounded-xl border flex items-center gap-2.5 text-xs sm:text-sm ${
+                className={`p-3.5 rounded-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium ${
                   statusMessage.type === 'success'
-                    ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300'
-                    : 'bg-rose-950/40 border-rose-500/40 text-rose-300'
+                    ? 'neu-inset text-emerald-700'
+                    : 'neu-inset text-rose-700'
                 }`}
               >
                 {statusMessage.type === 'success' ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                 ) : (
-                  <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
+                  <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
                 )}
                 <span>{statusMessage.text}</span>
               </div>
             )}
 
             {/* Configurable Thresholds Bar */}
-            <div className="p-4 rounded-2xl bg-slate-950/60 border border-white/10 space-y-3">
+            <div className="p-5 rounded-2xl neu-inset space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                  <Sliders className="w-4 h-4 text-cyan-400" />
+                <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                  <Sliders className="w-4 h-4 text-[#ff5745]" />
                   Configurable Performance Thresholds (%)
                 </span>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-slate-500 font-medium">
                   Customizable achievement benchmarks
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div>
-                  <label className="text-[10px] text-rose-400 font-semibold block mb-1">
+                  <label className="text-[10px] text-rose-600 font-bold block mb-1">
                     Needs Improvement Max
                   </label>
                   <input
@@ -300,11 +300,11 @@ export default function AdminEditModal({
                         needsImprovementMax: Number(e.target.value),
                       }))
                     }
-                    className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-white text-xs"
+                    className="w-full px-3 py-2 rounded-xl neu-btn text-slate-800 text-xs font-semibold focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] text-amber-400 font-semibold block mb-1">
+                  <label className="text-[10px] text-amber-600 font-bold block mb-1">
                     Progressing Max
                   </label>
                   <input
@@ -316,11 +316,11 @@ export default function AdminEditModal({
                         progressingMax: Number(e.target.value),
                       }))
                     }
-                    className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-white text-xs"
+                    className="w-full px-3 py-2 rounded-xl neu-btn text-slate-800 text-xs font-semibold focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] text-cyan-400 font-semibold block mb-1">
+                  <label className="text-[10px] text-sky-600 font-bold block mb-1">
                     Near Target Max
                   </label>
                   <input
@@ -332,11 +332,11 @@ export default function AdminEditModal({
                         nearTargetMax: Number(e.target.value),
                       }))
                     }
-                    className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-white text-xs"
+                    className="w-full px-3 py-2 rounded-xl neu-btn text-slate-800 text-xs font-semibold focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] text-emerald-400 font-semibold block mb-1">
+                  <label className="text-[10px] text-emerald-600 font-bold block mb-1">
                     Target Achieved
                   </label>
                   <input
@@ -348,22 +348,22 @@ export default function AdminEditModal({
                         targetAchievedMax: Number(e.target.value),
                       }))
                     }
-                    className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-white text-xs"
+                    className="w-full px-3 py-2 rounded-xl neu-btn text-slate-800 text-xs font-semibold focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
             {/* Monthly Inputs Grid */}
-            <div className="space-y-3">
+            <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                   Monthly Performance Records ({editableMonths.length} Months Active)
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowAddMonth(!showAddMonth)}
-                  className="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5"
+                  className="neu-btn px-3 py-1.5 rounded-xl text-xs font-bold text-[#ff5745] flex items-center gap-1.5 transition-all"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Future Month</span>
@@ -372,13 +372,13 @@ export default function AdminEditModal({
 
               {/* Add New Month Scalability Form */}
               {showAddMonth && (
-                <div className="p-4 rounded-2xl bg-cyan-950/30 border border-cyan-500/40 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                <div className="p-4 rounded-2xl neu-card grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
                   <div>
-                    <label className="text-[11px] text-slate-300 block mb-1">Month Name</label>
+                    <label className="text-[11px] font-bold text-slate-600 block mb-1">Month Name</label>
                     <select
                       value={newMonthName}
                       onChange={(e) => setNewMonthName(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-white text-xs"
+                      className="w-full px-3 py-2 rounded-xl neu-inset text-slate-800 text-xs font-semibold focus:outline-none border-0"
                     >
                       {[
                         'January', 'February', 'March', 'April', 'May', 'June',
@@ -389,18 +389,18 @@ export default function AdminEditModal({
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] text-slate-300 block mb-1">Year</label>
+                    <label className="text-[11px] font-bold text-slate-600 block mb-1">Year</label>
                     <input
                       type="number"
                       value={newYear}
                       onChange={(e) => setNewYear(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-white text-xs"
+                      className="w-full px-3 py-2 rounded-xl neu-inset text-slate-800 text-xs font-semibold focus:outline-none border-0"
                     />
                   </div>
                   <button
                     onClick={handleAddNewMonth}
                     disabled={saving}
-                    className="py-2 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs"
+                    className="py-2.5 px-4 rounded-xl neu-coral-btn text-white font-bold text-xs"
                   >
                     Confirm &amp; Add Month
                   </button>
@@ -408,40 +408,40 @@ export default function AdminEditModal({
               )}
 
               {/* Table of Months */}
-              <div className="rounded-2xl border border-white/10 overflow-hidden bg-slate-950/40">
-                <div className="grid grid-cols-12 gap-2 p-3 bg-slate-900/80 text-[11px] font-bold text-slate-400 uppercase tracking-wider border-b border-white/10">
+              <div className="rounded-2xl neu-inset overflow-hidden p-2">
+                <div className="grid grid-cols-12 gap-2 p-3 text-[11px] font-extrabold text-slate-600 uppercase tracking-wider border-b border-slate-300/40">
                   <div className="col-span-4">Month &amp; Cycle</div>
                   <div className="col-span-4">Admissions Enrolled</div>
                   <div className="col-span-4">Target Achievement %</div>
                 </div>
 
-                <div className="divide-y divide-white/5 max-h-[300px] overflow-y-auto">
+                <div className="divide-y divide-slate-200 max-h-[300px] overflow-y-auto">
                   {editableMonths.map((m) => (
                     <div
                       key={m.id}
-                      className="grid grid-cols-12 gap-2 p-3 items-center hover:bg-white/[0.02]"
+                      className="grid grid-cols-12 gap-2 p-3 items-center hover:bg-white/40 transition-colors"
                     >
                       <div className="col-span-4">
-                        <span className="font-display font-bold text-white text-xs sm:text-sm">
+                        <span className="font-display font-bold text-slate-800 text-xs sm:text-sm">
                           {m.label}
                         </span>
                       </div>
                       <div className="col-span-4">
                         <input
                           type="number"
-                          placeholder="e.g. 45 (or leave blank)"
+                          placeholder="e.g. 45"
                           value={m.admissions !== null && m.admissions !== undefined ? m.admissions : ''}
                           onChange={(e) => handleMonthChange(m.id, 'admissions', e.target.value)}
-                          className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-white text-xs focus:border-cyan-400 focus:outline-none"
+                          className="w-full px-3 py-2 rounded-xl neu-btn text-slate-800 text-xs font-semibold focus:outline-none border-0"
                         />
                       </div>
                       <div className="col-span-4">
                         <input
                           type="number"
-                          placeholder="e.g. 95 (or leave blank)"
+                          placeholder="e.g. 95"
                           value={m.targetAchievement !== null && m.targetAchievement !== undefined ? m.targetAchievement : ''}
                           onChange={(e) => handleMonthChange(m.id, 'targetAchievement', e.target.value)}
-                          className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-white text-xs focus:border-cyan-400 focus:outline-none"
+                          className="w-full px-3 py-2 rounded-xl neu-btn text-slate-800 text-xs font-semibold focus:outline-none border-0"
                         />
                       </div>
                     </div>
@@ -453,11 +453,11 @@ export default function AdminEditModal({
         )}
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-6">
+        <div className="flex items-center justify-between border-t border-slate-300/40 pt-4 mt-6">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl border border-white/10 text-slate-400 hover:text-white text-xs font-semibold transition-colors"
+            className="neu-btn px-5 py-2.5 rounded-xl text-slate-600 text-xs font-bold transition-all"
           >
             Cancel
           </button>
@@ -470,7 +470,7 @@ export default function AdminEditModal({
                   setEditableMonths(initialMonths);
                   setEditableThresholds(initialThresholds);
                 }}
-                className="px-4 py-2.5 rounded-xl border border-white/10 text-slate-300 hover:bg-white/5 text-xs font-semibold flex items-center gap-1.5"
+                className="neu-btn px-4 py-2.5 rounded-xl text-slate-600 text-xs font-bold flex items-center gap-1.5 transition-all"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset</span>
@@ -480,10 +480,10 @@ export default function AdminEditModal({
                 type="button"
                 onClick={handleSaveAll}
                 disabled={saving}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all"
+                className="neu-coral-btn px-6 py-2.5 rounded-xl text-white font-bold text-xs flex items-center gap-2 transition-all"
               >
                 <Save className="w-4 h-4" />
-                <span>{saving ? 'Persisting to Database...' : 'Save & Persist Changes'}</span>
+                <span>{saving ? 'Persisting...' : 'Save & Persist Changes'}</span>
               </button>
             </div>
           )}

@@ -93,19 +93,19 @@ export default function PerformanceDashboard({
     <section id="performance" className="relative py-24 px-4 sm:px-6 lg:px-8 z-10">
       <div className="max-w-7xl mx-auto space-y-16">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-300/40 pb-8">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-semibold text-cyan-300 uppercase tracking-widest">
-              <BarChart3 className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full neu-btn text-xs font-bold text-slate-700 tracking-wider">
+              <BarChart3 className="w-3.5 h-3.5 text-[#ff5745]" />
               <span>Core Performance Section</span>
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-slate-800 tracking-tight">
               Monthly Performance &amp;{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5745] via-[#ff7e5f] to-[#f6416c]">
                 Admission Achievements
               </span>
             </h2>
-            <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+            <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
               Transparent, data-backed tracker recording monthly student enrollments, quota milestones, and institutional conversion rates at College Vidya.
             </p>
           </div>
@@ -114,29 +114,31 @@ export default function PerformanceDashboard({
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsAdminOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-500/20 to-purple-600/20 hover:from-cyan-500/30 hover:to-purple-600/30 text-cyan-300 border border-cyan-500/40 hover:border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.25)] transition-all font-semibold text-xs sm:text-sm group focus:outline-none"
+              className="neu-btn rounded-2xl px-6 py-3.5 text-slate-700 hover:text-[#ff5745] font-semibold text-xs sm:text-sm flex items-center gap-2.5 group transition-all"
             >
-              <ShieldCheck className="w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform" />
+              <div className="w-6 h-6 rounded-lg neu-inset flex items-center justify-center text-[#ff5745]">
+                <ShieldCheck className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
+              </div>
               <span>Admin / Edit Performance</span>
             </button>
           </div>
         </div>
 
         {/* Top Executive KPI Summary Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* 1. Total Admissions */}
-          <div className="rounded-3xl p-6 bg-slate-900/70 border border-cyan-500/30 backdrop-blur-xl shadow-xl flex flex-col justify-between hover:border-cyan-400 transition-all">
-            <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-3">
+          <div className="neu-card rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+            <div className="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider mb-3">
               <span>Total Admissions</span>
-              <div className="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl neu-btn text-[#ff5745] flex items-center justify-center">
                 <Users className="w-4 h-4" />
               </div>
             </div>
             <div>
-              <div className="font-display font-black text-3xl sm:text-4xl text-white">
+              <div className="font-display font-black text-3xl sm:text-4xl text-slate-800">
                 {stats.totalAdmissions !== null ? stats.totalAdmissions : '--'}
               </div>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 {stats.recordedMonthsCount > 0
                   ? `Cumulative across ${stats.recordedMonthsCount} recorded cycles`
                   : 'Awaiting monthly cycle entries'}
@@ -144,16 +146,16 @@ export default function PerformanceDashboard({
             </div>
           </div>
 
-          {/* 2. Average Monthly Achievement */}
-          <div className="rounded-3xl p-6 bg-slate-900/70 border border-purple-500/30 backdrop-blur-xl shadow-xl flex flex-col justify-between hover:border-purple-400 transition-all">
-            <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-3">
+          {/* 2. Average Monthly Achievement - High-contrast charcoal card like reference */}
+          <div className="neu-dark-card rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+            <div className="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider mb-3">
               <span>Avg. Target Achievement</span>
-              <div className="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-white/10 text-[#ff7e5f] flex items-center justify-center">
                 <TrendingUp className="w-4 h-4" />
               </div>
             </div>
             <div>
-              <div className="font-display font-black text-3xl sm:text-4xl text-purple-300">
+              <div className="font-display font-black text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-[#ff5745] to-[#f6416c]">
                 {stats.averageAchievement !== null ? `${stats.averageAchievement}%` : '--'}
               </div>
               <p className="text-xs text-slate-400 mt-1">
@@ -165,18 +167,18 @@ export default function PerformanceDashboard({
           </div>
 
           {/* 3. Highest Performing Month */}
-          <div className="rounded-3xl p-6 bg-slate-900/70 border border-emerald-500/30 backdrop-blur-xl shadow-xl flex flex-col justify-between hover:border-emerald-400 transition-all">
-            <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-3">
+          <div className="neu-card rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+            <div className="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider mb-3">
               <span>Peak Month</span>
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl neu-btn text-[#ff5745] flex items-center justify-center">
                 <Award className="w-4 h-4" />
               </div>
             </div>
             <div>
-              <div className="font-display font-black text-2xl sm:text-3xl text-white truncate">
+              <div className="font-display font-black text-2xl sm:text-3xl text-slate-800 truncate">
                 {stats.highestMonth ? stats.highestMonth.month : '--'}
               </div>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 {stats.highestMonth
                   ? `${stats.highestMonth.admissions} admissions (${stats.highestMonth.achievement}%)`
                   : 'Calculated upon first record'}
@@ -185,19 +187,19 @@ export default function PerformanceDashboard({
           </div>
 
           {/* 4. Active Tracker Cycles */}
-          <div className="rounded-3xl p-6 bg-slate-900/70 border border-white/10 backdrop-blur-xl shadow-xl flex flex-col justify-between hover:border-white/20 transition-all">
-            <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-3">
+          <div className="neu-card rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+            <div className="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider mb-3">
               <span>Tracked Cycles</span>
-              <div className="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl neu-btn text-slate-600 flex items-center justify-center">
                 <Calendar className="w-4 h-4" />
               </div>
             </div>
             <div>
-              <div className="font-display font-black text-3xl sm:text-4xl text-white">
+              <div className="font-display font-black text-3xl sm:text-4xl text-slate-800">
                 {months.length}{' '}
-                <span className="text-sm font-normal text-slate-400">Months</span>
+                <span className="text-sm font-normal text-slate-500">Months</span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 April 2026 – {months[months.length - 1]?.label || 'November 2026'}
               </p>
             </div>
@@ -205,14 +207,16 @@ export default function PerformanceDashboard({
         </div>
 
         {/* 8+ Monthly Performance Cards Grid */}
-        <div className="space-y-4">
+        <div className="space-y-6">
           <div className="flex items-center justify-between">
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-cyan-400" />
-              Monthly Admission Cycles (2026 Academic Season)
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-xl neu-btn flex items-center justify-center text-[#ff5745]">
+                <Calendar className="w-4 h-4" />
+              </div>
+              <span>Monthly Admission Cycles (2026 Academic Season)</span>
             </h3>
-            <span className="text-xs text-slate-400 hidden sm:inline">
-              8 Discrete Performance Cards • Scalable Architecture
+            <span className="text-xs font-semibold text-slate-500 hidden sm:inline px-3 py-1 rounded-full neu-inset">
+              8 Discrete Cycles • Scalable Architecture
             </span>
           </div>
 

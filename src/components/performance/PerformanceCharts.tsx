@@ -12,7 +12,6 @@ import {
   Tooltip,
   ResponsiveContainer,
   ReferenceLine,
-  Area,
   ComposedChart,
 } from 'recharts';
 import { MonthlyPerformance, ThresholdConfig } from '@/types/portfolio';
@@ -28,7 +27,6 @@ type ChartTab = 'combined' | 'admissions' | 'achievement';
 export default function PerformanceCharts({ data, thresholds }: PerformanceChartsProps) {
   const [activeTab, setActiveTab] = useState<ChartTab>('combined');
 
-  // Format data for chart
   const chartData = data.map((item) => ({
     name: item.month.substring(0, 3),
     fullName: item.label,
@@ -37,27 +35,23 @@ export default function PerformanceCharts({ data, thresholds }: PerformanceChart
     hasData: item.admissions !== null || item.targetAchievement !== null,
   }));
 
-  const hasAnyData = data.some(
-    (item) => item.admissions !== null || item.targetAchievement !== null
-  );
-
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
       const current = payload[0]?.payload;
       return (
-        <div className="rounded-2xl bg-slate-950/90 border border-cyan-500/30 p-3.5 backdrop-blur-xl shadow-2xl space-y-1.5 text-xs">
-          <p className="font-display font-bold text-white text-sm border-b border-white/10 pb-1">
+        <div className="rounded-2xl neu-card p-4 border border-white space-y-1.5 text-xs text-slate-800">
+          <p className="font-display font-bold text-slate-900 text-sm border-b border-slate-200 pb-1">
             {current?.fullName}
           </p>
           <div className="flex items-center justify-between gap-4">
-            <span className="text-cyan-400 font-medium">Admissions:</span>
-            <span className="font-bold text-white">
+            <span className="text-[#ff5745] font-bold">Admissions:</span>
+            <span className="font-extrabold text-slate-800">
               {current?.hasData && current?.admissions > 0 ? `${current.admissions} students` : 'Pending'}
             </span>
           </div>
           <div className="flex items-center justify-between gap-4">
-            <span className="text-purple-400 font-medium">Achievement:</span>
-            <span className="font-bold text-white">
+            <span className="text-slate-600 font-bold">Achievement:</span>
+            <span className="font-extrabold text-[#ff5745]">
               {current?.hasData && current?.achievement > 0 ? `${current.achievement}%` : 'Pending'}
             </span>
           </div>
@@ -68,27 +62,27 @@ export default function PerformanceCharts({ data, thresholds }: PerformanceChart
   };
 
   return (
-    <div className="rounded-3xl p-6 sm:p-8 backdrop-blur-xl bg-slate-900/70 border border-white/10 shadow-2xl space-y-6">
+    <div className="rounded-3xl p-6 sm:p-8 neu-card border border-white space-y-6">
       {/* Chart Top Bar with View Switcher */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-5">
         <div>
-          <h3 className="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-cyan-400" />
+          <h3 className="font-display text-xl sm:text-2xl font-extrabold text-slate-800 flex items-center gap-2">
+            <TrendingUp className="w-5 h-5 text-[#ff5745]" />
             Performance Analytics &amp; Trends
           </h3>
-          <p className="text-xs sm:text-sm text-slate-400">
+          <p className="text-xs sm:text-sm text-slate-500 font-medium">
             Real-time trajectory tracking admission conversions and quota fulfillment.
           </p>
         </div>
 
-        {/* Tab Controls */}
-        <div className="flex items-center gap-1.5 bg-slate-950/80 p-1 rounded-xl border border-white/10 self-start sm:self-auto">
+        {/* Tab Controls (Tactile Sunken Slot with Pill Buttons) */}
+        <div className="flex items-center gap-1.5 p-1.5 rounded-full neu-inset self-start sm:self-auto">
           <button
             onClick={() => setActiveTab('combined')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
               activeTab === 'combined'
-                ? 'bg-cyan-500 text-slate-950 shadow-[0_0_15px_rgba(6,182,212,0.4)]'
-                : 'text-slate-400 hover:text-white'
+                ? 'neu-coral-btn'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
@@ -96,10 +90,10 @@ export default function PerformanceCharts({ data, thresholds }: PerformanceChart
           </button>
           <button
             onClick={() => setActiveTab('admissions')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
               activeTab === 'admissions'
-                ? 'bg-cyan-500 text-slate-950 shadow-[0_0_15px_rgba(6,182,212,0.4)]'
-                : 'text-slate-400 hover:text-white'
+                ? 'neu-coral-btn'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <BarChart2 className="w-3.5 h-3.5" />
@@ -107,10 +101,10 @@ export default function PerformanceCharts({ data, thresholds }: PerformanceChart
           </button>
           <button
             onClick={() => setActiveTab('achievement')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
               activeTab === 'achievement'
-                ? 'bg-cyan-500 text-slate-950 shadow-[0_0_15px_rgba(6,182,212,0.4)]'
-                : 'text-slate-400 hover:text-white'
+                ? 'neu-coral-btn'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <TrendingUp className="w-3.5 h-3.5" />
@@ -119,105 +113,92 @@ export default function PerformanceCharts({ data, thresholds }: PerformanceChart
         </div>
       </div>
 
-      {/* Empty State Banner if no values entered yet */}
-      {!hasAnyData && (
-        <div className="p-3.5 rounded-2xl bg-cyan-950/30 border border-cyan-500/20 text-xs sm:text-sm text-cyan-300 flex items-center justify-between">
-          <span>
-            ℹ️ All initial monthly records are currently blank/pending. Use <strong>Admin Edit</strong> mode to populate actual figures as admission cycles conclude.
-          </span>
-        </div>
-      )}
-
       {/* Chart Canvas */}
       <div className="h-[320px] sm:h-[380px] w-full pt-2">
         <ResponsiveContainer width="100%" height="100%">
           {activeTab === 'combined' ? (
             <ComposedChart data={chartData} margin={{ top: 15, right: 20, bottom: 20, left: 0 }}>
               <defs>
-                <linearGradient id="barAdmissions" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
-                  <stop offset="100%" stop-color="#0284c7" stop-opacity="0.3" />
-                </linearGradient>
-                <linearGradient id="areaAchievement" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#c084fc" stop-opacity="0.3" />
-                  <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.0" />
+                <linearGradient id="neuBarCoral" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#ff5745" stopOpacity={0.9} />
+                  <stop offset="100%" stopColor="#f6416c" stopOpacity={0.4} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" opacity={0.6} />
-              <XAxis dataKey="name" stroke="#64748b" tick={{ fill: '#94a3b8', fontSize: 12 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#cbd5e1" opacity={0.6} />
+              <XAxis dataKey="name" stroke="#64748b" tick={{ fill: '#475569', fontSize: 12, fontWeight: 600 }} />
               <YAxis
                 yAxisId="left"
-                stroke="#38bdf8"
-                tick={{ fill: '#38bdf8', fontSize: 12 }}
-                label={{ value: 'Admissions', angle: -90, position: 'insideLeft', fill: '#38bdf8', fontSize: 11 }}
+                stroke="#ff5745"
+                tick={{ fill: '#ff5745', fontSize: 12, fontWeight: 700 }}
+                label={{ value: 'Admissions', angle: -90, position: 'insideLeft', fill: '#ff5745', fontSize: 11, fontWeight: 700 }}
               />
               <YAxis
                 yAxisId="right"
                 orientation="right"
                 domain={[0, 150]}
-                stroke="#c084fc"
-                tick={{ fill: '#c084fc', fontSize: 12 }}
-                label={{ value: 'Target %', angle: 90, position: 'insideRight', fill: '#c084fc', fontSize: 11 }}
+                stroke="#475569"
+                tick={{ fill: '#475569', fontSize: 12, fontWeight: 700 }}
+                label={{ value: 'Target %', angle: 90, position: 'insideRight', fill: '#475569', fontSize: 11, fontWeight: 700 }}
               />
               <Tooltip content={<CustomTooltip />} />
-              <ReferenceLine yAxisId="right" y={100} stroke="#10b981" strokeDasharray="4 4" label={{ value: '100% Target', fill: '#10b981', fontSize: 10 }} />
-              <Bar yAxisId="left" dataKey="admissions" fill="url(#barAdmissions)" radius={[6, 6, 0, 0]} maxBarSize={40} />
-              <Line yAxisId="right" type="monotone" dataKey="achievement" stroke="#c084fc" strokeWidth={3} dot={{ r: 4, fill: '#c084fc' }} activeDot={{ r: 6 }} />
+              <ReferenceLine yAxisId="right" y={100} stroke="#10b981" strokeDasharray="4 4" label={{ value: '100% Target Met', fill: '#10b981', fontSize: 10, fontWeight: 700 }} />
+              <Bar yAxisId="left" dataKey="admissions" fill="url(#neuBarCoral)" radius={[8, 8, 0, 0]} maxBarSize={40} />
+              <Line yAxisId="right" type="monotone" dataKey="achievement" stroke="#1e293b" strokeWidth={3.5} dot={{ r: 5, fill: '#ff5745', stroke: '#ffffff', strokeWidth: 2 }} activeDot={{ r: 7 }} />
             </ComposedChart>
           ) : activeTab === 'admissions' ? (
             <BarChart data={chartData} margin={{ top: 15, right: 20, bottom: 20, left: 0 }}>
               <defs>
-                <linearGradient id="barAdmissionsSingle" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.9" />
-                  <stop offset="100%" stop-color="#0891b2" stop-opacity="0.2" />
+                <linearGradient id="neuBarSingle" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#ff5745" stopOpacity={0.9} />
+                  <stop offset="100%" stopColor="#ff7e5f" stopOpacity={0.4} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" opacity={0.6} />
-              <XAxis dataKey="name" stroke="#64748b" tick={{ fill: '#94a3b8', fontSize: 12 }} />
-              <YAxis stroke="#64748b" tick={{ fill: '#94a3b8', fontSize: 12 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#cbd5e1" opacity={0.6} />
+              <XAxis dataKey="name" stroke="#64748b" tick={{ fill: '#475569', fontSize: 12, fontWeight: 600 }} />
+              <YAxis stroke="#ff5745" tick={{ fill: '#ff5745', fontSize: 12, fontWeight: 700 }} />
               <Tooltip content={<CustomTooltip />} />
-              <Bar dataKey="admissions" fill="url(#barAdmissionsSingle)" radius={[8, 8, 0, 0]} maxBarSize={48} />
+              <Bar dataKey="admissions" fill="url(#neuBarSingle)" radius={[8, 8, 0, 0]} maxBarSize={48} />
             </BarChart>
           ) : (
             <LineChart data={chartData} margin={{ top: 15, right: 20, bottom: 20, left: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" opacity={0.6} />
-              <XAxis dataKey="name" stroke="#64748b" tick={{ fill: '#94a3b8', fontSize: 12 }} />
-              <YAxis domain={[0, 150]} stroke="#64748b" tick={{ fill: '#94a3b8', fontSize: 12 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#cbd5e1" opacity={0.6} />
+              <XAxis dataKey="name" stroke="#64748b" tick={{ fill: '#475569', fontSize: 12, fontWeight: 600 }} />
+              <YAxis domain={[0, 150]} stroke="#475569" tick={{ fill: '#475569', fontSize: 12, fontWeight: 700 }} />
               <Tooltip content={<CustomTooltip />} />
-              <ReferenceLine y={thresholds.needsImprovementMax} stroke="#f43f5e" strokeDasharray="3 3" label={{ value: 'Needs Improvement', fill: '#f43f5e', fontSize: 10 }} />
-              <ReferenceLine y={thresholds.progressingMax} stroke="#f59e0b" strokeDasharray="3 3" label={{ value: 'Progressing', fill: '#f59e0b', fontSize: 10 }} />
-              <ReferenceLine y={100} stroke="#10b981" strokeDasharray="4 4" label={{ value: '100% Target Met', fill: '#10b981', fontSize: 10 }} />
-              <Line type="monotone" dataKey="achievement" stroke="#a855f7" strokeWidth={3.5} dot={{ r: 5, fill: '#a855f7' }} activeDot={{ r: 8, fill: '#38bdf8' }} />
+              <ReferenceLine y={thresholds.needsImprovementMax} stroke="#f43f5e" strokeDasharray="3 3" label={{ value: 'Needs Improvement', fill: '#f43f5e', fontSize: 10, fontWeight: 600 }} />
+              <ReferenceLine y={thresholds.progressingMax} stroke="#f59e0b" strokeDasharray="3 3" label={{ value: 'Progressing', fill: '#f59e0b', fontSize: 10, fontWeight: 600 }} />
+              <ReferenceLine y={100} stroke="#10b981" strokeDasharray="4 4" label={{ value: '100% Target Met', fill: '#10b981', fontSize: 10, fontWeight: 700 }} />
+              <Line type="monotone" dataKey="achievement" stroke="#ff5745" strokeWidth={3.5} dot={{ r: 5, fill: '#ff5745', stroke: '#ffffff', strokeWidth: 2 }} activeDot={{ r: 8 }} />
             </LineChart>
           )}
         </ResponsiveContainer>
       </div>
 
       {/* Legend & Threshold Badges */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-600 font-semibold">
         <div className="flex flex-wrap items-center gap-4">
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-sm bg-cyan-400" /> Admissions Count
+            <span className="w-3 h-3 rounded-full bg-[#ff5745]" /> Admissions Count
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-sm bg-purple-400" /> Target % Curve
+            <span className="w-3 h-3 rounded-full bg-[#1e293b]" /> Target % Curve
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-[11px]">
-          <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+          <span className="px-2.5 py-1 rounded-full neu-btn text-rose-600 border border-white">
             0-{thresholds.needsImprovementMax}% Needs Improvement
           </span>
-          <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+          <span className="px-2.5 py-1 rounded-full neu-btn text-amber-600 border border-white">
             {thresholds.needsImprovementMax + 1}-{thresholds.progressingMax}% Progressing
           </span>
-          <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+          <span className="px-2.5 py-1 rounded-full neu-btn text-sky-600 border border-white">
             {thresholds.progressingMax + 1}-{thresholds.nearTargetMax}% Near Target
           </span>
-          <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+          <span className="px-2.5 py-1 rounded-full neu-btn text-emerald-600 border border-white">
             100% Achieved
           </span>
-          <span className="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
+          <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-[#ff5745] to-[#f6416c] text-white shadow-sm">
             &gt;100% Exceeded
           </span>
         </div>

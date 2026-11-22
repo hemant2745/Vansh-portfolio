@@ -32,7 +32,7 @@ export default async function HomePage() {
   const stats = computePerformanceStats(months, thresholds);
 
   return (
-    <div className="relative min-h-screen bg-[#050814] text-slate-100 overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#eef2f7] text-slate-800 overflow-x-hidden">
       {/* 3D Background Layers */}
       <FloatingLogosBackground />
       <HeroScene />

@@ -19,33 +19,21 @@ export default function AboutSection() {
       title: 'Student-Centric Counseling',
       desc: 'Understanding candidate background, career goals, and guiding them toward the ideal online or distance program.',
       icon: Users,
-      color: 'from-cyan-500/20 to-blue-500/20',
-      border: 'border-cyan-500/30',
-      text: 'text-cyan-400',
     },
     {
       title: 'University Relations & Programs',
       desc: 'Deep knowledge of UGC-DEB, AICTE, and NAAC accredited universities and their dynamic curricula.',
       icon: Layers,
-      color: 'from-purple-500/20 to-indigo-500/20',
-      border: 'border-purple-500/30',
-      text: 'text-purple-400',
     },
     {
       title: 'Performance & Growth',
       desc: 'Driving admissions performance and operational efficiency through disciplined CRM management and swift follow-ups.',
       icon: Target,
-      color: 'from-emerald-500/20 to-teal-500/20',
-      border: 'border-emerald-500/30',
-      text: 'text-emerald-400',
     },
     {
       title: 'Tech & Modern Innovation',
       desc: 'Embracing automation, data-driven student workflows, and exploring tech frontiers like humanoid robotics workflows.',
       icon: Cpu,
-      color: 'from-amber-500/20 to-orange-500/20',
-      border: 'border-amber-500/30',
-      text: 'text-amber-400',
     },
   ];
 
@@ -54,34 +42,30 @@ export default function AboutSection() {
       <div className="max-w-7xl mx-auto space-y-16">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-semibold text-cyan-300 uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full neu-inset text-xs font-bold text-[#ff5745] uppercase tracking-widest">
             <Compass className="w-3.5 h-3.5" />
             <span>Professional Profile</span>
           </div>
-          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-slate-800 tracking-tight">
             Empowering Futures Through{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5745] to-[#f6416c]">
               Informed Education
             </span>
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
             Bridging the gap between ambitious learners and prestigious accredited universities with clarity, integrity, and operational excellence.
           </p>
         </div>
 
-        {/* Narrative Glassmorphism Card */}
-        <div className="relative rounded-3xl bg-slate-900/60 border border-white/10 backdrop-blur-xl p-8 sm:p-12 shadow-2xl overflow-hidden">
-          {/* Subtle Ambient Light Gradients */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+        {/* Narrative Card (Neumorphic Raised Card with Inset Dial Metrics) */}
+        <div className="relative rounded-3xl neu-card p-8 sm:p-12 border border-white">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Narrative Text */}
-            <div className="lg:col-span-8 space-y-6 text-slate-300 text-base sm:text-lg leading-relaxed font-normal">
-              <p className="font-medium text-white text-lg sm:text-xl leading-relaxed">
+            <div className="lg:col-span-8 space-y-6 text-slate-700 text-base sm:text-lg leading-relaxed font-normal">
+              <p className="font-bold text-slate-900 text-lg sm:text-xl leading-relaxed">
                 I am a motivated and career-focused professional working at{' '}
-                <span className="text-cyan-400 font-semibold">College Vidya</span> as a{' '}
-                <span className="text-purple-300 font-semibold">Career Development Advisor</span>.
+                <span className="text-[#ff5745] font-extrabold">College Vidya</span> as a{' '}
+                <span className="text-slate-900 font-extrabold">Career Development Advisor</span>.
               </p>
 
               <p>
@@ -92,39 +76,40 @@ export default function AboutSection() {
                 I guide students in selecting suitable academic programs based on their educational backgrounds, interests, and career aspirations. My responsibilities involve understanding student requirements, explaining university programs, supporting enrollment procedures, addressing student queries, and maintaining strong relationships throughout the admission journey.
               </p>
 
-              <blockquote className="p-4 rounded-2xl bg-cyan-950/40 border-l-4 border-cyan-400 text-white font-medium text-base sm:text-lg italic">
+              {/* Inset Quote Block */}
+              <blockquote className="p-5 rounded-2xl neu-inset border-l-4 border-[#ff5745] text-slate-800 font-semibold text-base sm:text-lg italic">
                 &ldquo;I believe that education is not just about choosing a university or degree. It is about helping individuals make decisions that shape their future.&rdquo;
               </blockquote>
 
-              <p className="text-slate-200">
+              <p className="text-slate-700 font-medium">
                 I am passionate about professional growth, business performance, communication, technology, and innovation.
               </p>
             </div>
 
-            {/* Right Summary Metrics Card */}
-            <div className="lg:col-span-4 flex flex-col gap-4">
-              <div className="p-6 rounded-2xl bg-slate-950/70 border border-cyan-500/30 backdrop-blur-md shadow-xl text-center space-y-2">
-                <div className="w-12 h-12 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 flex items-center justify-center mx-auto">
+            {/* Right Contrast Card (Dark Neumorphic Card inspired by the uploaded reference UI!) */}
+            <div className="lg:col-span-4 flex flex-col gap-5">
+              <div className="p-6 rounded-3xl neu-dark-card text-center space-y-3 relative overflow-hidden">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#ff5745] to-[#f6416c] text-white flex items-center justify-center mx-auto shadow-md">
                   <Award className="w-6 h-6" />
                 </div>
-                <p className="text-3xl font-display font-black text-white">+25%</p>
-                <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">
+                <p className="text-4xl font-display font-black text-white">+25%</p>
+                <p className="text-xs text-[#ff7e5f] font-bold uppercase tracking-wider">
                   CRM Workflow Efficiency Boost
                 </p>
-                <p className="text-xs text-slate-300 pt-1">
-                  Demonstrated at Uttaranchal University via enhanced communication response pipelines.
+                <p className="text-xs text-slate-300 pt-1 leading-relaxed">
+                  Demonstrated at Uttaranchal University via enhanced student communication response pipelines.
                 </p>
               </div>
 
-              <div className="p-6 rounded-2xl bg-slate-950/70 border border-purple-500/30 backdrop-blur-md shadow-xl text-center space-y-2">
-                <div className="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/40 text-purple-400 flex items-center justify-center mx-auto">
+              <div className="p-6 rounded-3xl neu-card text-center space-y-3 border border-white">
+                <div className="w-12 h-12 rounded-full bg-[#eef2f7] shadow-neu-flat text-[#ff5745] flex items-center justify-center mx-auto border border-white">
                   <HeartHandshake className="w-6 h-6" />
                 </div>
-                <p className="text-3xl font-display font-black text-white">OLODL</p>
-                <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">
+                <p className="text-3xl font-display font-black text-slate-800">OLODL</p>
+                <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">
                   Online &amp; Distance Learning Focus
                 </p>
-                <p className="text-xs text-slate-300 pt-1">
+                <p className="text-xs text-slate-600 pt-1 leading-relaxed">
                   UGC-DEB accredited undergraduate &amp; postgraduate degrees and executive masterclasses.
                 </p>
               </div>
@@ -132,26 +117,26 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* 4 Pillars Grid */}
+        {/* 4 Pillars Grid (Embossed Neumorphic Pods) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
               <div
                 key={idx}
-                className={`p-6 rounded-2xl bg-slate-900/60 border ${pillar.border} backdrop-blur-md shadow-lg hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)] transition-all duration-300 hover:-translate-y-1 group`}
+                className="p-6 rounded-3xl neu-card border border-white transition-all duration-300 hover:-translate-y-1 group flex flex-col justify-between"
               >
-                <div
-                  className={`w-12 h-12 rounded-xl bg-gradient-to-tr ${pillar.color} border ${pillar.border} flex items-center justify-center ${pillar.text} mb-4 transition-transform group-hover:scale-110`}
-                >
-                  <Icon className="w-6 h-6" />
+                <div>
+                  <div className="w-12 h-12 rounded-2xl bg-[#eef2f7] shadow-neu-flat flex items-center justify-center text-[#ff5745] mb-4 group-hover:scale-105 transition-transform border border-white">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="font-display font-bold text-slate-800 text-base mb-2 group-hover:text-[#ff5745] transition-colors">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    {pillar.desc}
+                  </p>
                 </div>
-                <h3 className="font-display font-bold text-white text-base mb-2 group-hover:text-cyan-300 transition-colors">
-                  {pillar.title}
-                </h3>
-                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                  {pillar.desc}
-                </p>
               </div>
             );
           })}
