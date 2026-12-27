@@ -206,7 +206,7 @@ export default function PerformanceDashboard({
           </div>
         </div>
 
-        {/* 8+ Monthly Performance Cards Grid */}
+        {/* Monthly Performance Cards Grid */}
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2.5">

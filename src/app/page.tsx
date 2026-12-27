@@ -18,10 +18,6 @@ import Footer from '@/components/layout/Footer';
 
 // Client-only 3D Backgrounds with fallback
 const HeroScene = dynamic(() => import('@/components/3d/HeroScene'), { ssr: false });
-const FloatingLogosBackground = dynamic(
-  () => import('@/components/3d/FloatingLogosBackground'),
-  { ssr: false }
-);
 
 export const revalidate = 0; // Ensure fresh data on request
 
@@ -34,7 +30,6 @@ export default async function HomePage() {
   return (
     <div className="relative min-h-screen bg-[#eef2f7] text-slate-800 overflow-x-hidden">
       {/* 3D Background Layers */}
-      <FloatingLogosBackground />
       <HeroScene />
 
       {/* Floating Navbar with Admin Mode control */}

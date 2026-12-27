@@ -162,6 +162,27 @@ export default function ContactSection() {
                     </a>
                   </div>
                 </div>
+
+                <div className="rounded-3xl p-6 sm:p-8 neu-card flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-2xl neu-btn flex items-center justify-center text-emerald-600 flex-shrink-0">
+                      <MessageSquare className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="font-display font-bold text-xl text-slate-800">WhatsApp</h3>
+                      <p className="text-sm text-slate-500 mt-1">{PROFILE_INFO.phoneFormatted}</p>
+                    </div>
+                  </div>
+                  <a
+                    href={`https://wa.me/91${PROFILE_INFO.phone}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto px-6 py-3.5 rounded-2xl text-white font-bold text-sm text-center flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] transition-colors"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    <span>Chat on WhatsApp</span>
+                  </a>
+                </div>
               </div>
 
               {/* Functional Action Buttons */}

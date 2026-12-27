@@ -135,7 +135,7 @@ export default function PerformanceCharts({ data, thresholds }: PerformanceChart
               <YAxis
                 yAxisId="right"
                 orientation="right"
-                domain={[0, 150]}
+                domain={[0, 200]}
                 stroke="#475569"
                 tick={{ fill: '#475569', fontSize: 12, fontWeight: 700 }}
                 label={{ value: 'Target %', angle: 90, position: 'insideRight', fill: '#475569', fontSize: 11, fontWeight: 700 }}
@@ -163,7 +163,7 @@ export default function PerformanceCharts({ data, thresholds }: PerformanceChart
             <LineChart data={chartData} margin={{ top: 15, right: 20, bottom: 20, left: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#cbd5e1" opacity={0.6} />
               <XAxis dataKey="name" stroke="#64748b" tick={{ fill: '#475569', fontSize: 12, fontWeight: 600 }} />
-              <YAxis domain={[0, 150]} stroke="#475569" tick={{ fill: '#475569', fontSize: 12, fontWeight: 700 }} />
+              <YAxis domain={[0, 200]} stroke="#475569" tick={{ fill: '#475569', fontSize: 12, fontWeight: 700 }} />
               <Tooltip content={<CustomTooltip />} />
               <ReferenceLine y={thresholds.needsImprovementMax} stroke="#f43f5e" strokeDasharray="3 3" label={{ value: 'Needs Improvement', fill: '#f43f5e', fontSize: 10, fontWeight: 600 }} />
               <ReferenceLine y={thresholds.progressingMax} stroke="#f59e0b" strokeDasharray="3 3" label={{ value: 'Progressing', fill: '#f59e0b', fontSize: 10, fontWeight: 600 }} />
