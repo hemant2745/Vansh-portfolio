@@ -80,9 +80,6 @@ export default function Navbar({ onOpenAdmin }: NavbarProps) {
                 Vansh Chauhan
                 <span className="inline-block w-2 h-2 rounded-full bg-[#ff5745] shadow-[0_0_8px_#ff5745]" />
               </div>
-              <p className="text-[10px] text-slate-500 tracking-wider uppercase font-semibold">
-                College Vidya
-              </p>
             </div>
           </a>
 
